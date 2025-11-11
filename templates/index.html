@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadvali Cinema - Premium Movie Experience</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">🎬 Jadvali Cinema</h1>
+            <nav>
+                <a href="{% url 'home' %}" class="nav-link active">Home</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Experience Cinema Like Never Before</h2>
+            <p>Premium movies in state-of-the-art theaters</p>
+        </section>
+
+        <section class="movies-grid">
+            {% for movie in movies %}
+            <article class="movie-card">
+                <div class="movie-poster">
+                    {% if movie.image %}
+                    <img src="{{ movie.image.url }}" alt="{{ movie.title }}" loading="lazy">
+                    {% else %}
+                    <div style="color: #666; font-size: 3em;">🎬</div>
+                    {% endif %}
+                    <div class="movie-overlay">
+                        <a href="{% url 'movie_detail' movie.pk %}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <div class="movie-meta">
+                        <span class="genre">{{ movie.genre }}</span>
+                        <span class="year">{{ movie.release_year }}</span>
+                        <span class="duration">{{ movie.duration }}min</span>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No movies available</h3>
+                <p>Check back later for new releases</p>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Jadvali Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

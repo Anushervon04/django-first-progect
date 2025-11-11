@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Jadvali Cinema</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">🎬 Jadvali Cinema</h1>
+            <nav>
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link active">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>About Jadvali Cinema</h2>
+            <p>Your premier destination for cinematic excellence</p>
+        </section>
+
+        <section style="padding: 3rem 0;">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 style="color: var(--secondary); margin-bottom: 1rem;">Our Story</h3>
+                <p style="margin-bottom: 2rem; line-height: 1.8;">
+                    Jadvali Cinema is a modern movie theater dedicated to providing the ultimate cinematic experience. 
+                    With state-of-the-art technology and comfortable seating, we bring you the magic of movies like never before.
+                </p>
+                
+                <h3 style="color: var(--secondary); margin-bottom: 1rem;">Our Mission</h3>
+                <p style="margin-bottom: 2rem; line-height: 1.8;">
+                    To create unforgettable movie experiences through exceptional service, cutting-edge technology, 
+                    and a passion for storytelling that transcends the screen.
+                </p>
+
+                <a href="{% url 'home' %}" class="btn-primary">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Jadvali Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
